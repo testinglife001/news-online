@@ -1,0 +1,169 @@
+Add this as a dedicated phase in the CMS plan.
+
+  New Phase: CMS Guided Tour / Onboarding
+
+  Purpose:
+  Help admin/author/user understand how to operate NavCMS, HomeCMS, preview, save draft, and publish without needing documentation.
+
+  Feature
+  Create a reusable guided tour component:
+
+  CMSGuidedTour.jsx
+
+  It should support:
+
+  - image slides
+  - short text explanations
+  - animated transitions
+  - autoplay
+  - manual next/previous
+  - progress dots
+  - pause/play
+  - “Do not show again”
+  - role-aware guidance
+  - page-specific tours for NavCMS and HomeCMS
+
+  ———
+
+  Tour Types
+
+  NavCMS tour:
+
+  1. What Navigation CMS controls
+  2. How to add a nav item
+  3. How to choose item type: category, subcategory, tag, custom link
+  4. How dependent dropdowns work
+  5. How to add dropdown children
+  6. How live preview works
+  7. Difference between Save Draft and Publish
+  8. How public navbar updates automatically
+
+  HomeCMS tour:
+
+  1. What Home CMS controls
+  2. How homepage sections work
+  3. How to choose section type
+  4. How layouts work
+  5. How manual report/news selection works
+  6. How category/tag feeds work
+  7. How homepage preview works
+  8. How publishing affects the public homepage
+
+  ———
+
+  Component Structure
+
+  Create:
+
+  - client/src/components/cms/CMSGuidedTour.jsx
+  - client/src/components/cms/TourSlide.jsx
+  - client/src/data/cmsTours.js
+
+  Example tour data shape:
+
+  export const cmsTours = {
+    nav: [
+      {
+        title: "Control Public Navigation",
+        description: "Edit header, footer, and mobile navigation without changing code.",
+        image: "/cms-tour/nav-overview.png",
+      },
+      {
+        title: "Choose Link Type",
+        description: "Use category, subcategory, tag, page, or custom links.",
+        image: "/cms-tour/nav-link-type.png",
+      },
+    ],
+    home: [
+      {
+        title: "Build Homepage Sections",
+        description: "Create hero, breaking, category feed, manual stories, and newsletter sections.",
+        image: "/cms-tour/home-sections.png",
+      },
+    ],
+  };
+
+  ———
+
+  UI Behavior
+
+  In NavCMS and HomeCMS:
+
+  - Add a “Start Tour” button near the page title.
+  - Auto-show the tour first time a user opens the CMS page.
+  - Store preference in localStorage:
+      - cmsTourSeen.nav
+      - cmsTourSeen.home
+  - If user clicks “Do not show again”, do not auto-open again.
+  - User can still manually start it.
+
+  ———
+
+  Tour Design
+
+  Use Tailwind CSS:
+
+  - modal overlay
+  - clean white/zinc card
+  - large image area
+  - animated slide transition
+  - progress dots
+  - next/back controls
+  - autoplay progress bar
+
+  Use simple animation first:
+
+  - transition-all
+  - opacity
+  - translate-x
+
+  Optional later:
+
+  - add framer-motion if needed.
+
+  ———
+
+  Add To Implementation Phases
+
+  Updated implementation order:
+
+  1. Create CMS models:
+      - NavigationConfig
+      - HomePageConfig
+  2. Create backend CMS routes/controllers:
+      - nav public/admin/preview/publish
+      - home public/admin/preview/publish
+  3. Create shared CMS guided tour system:
+      - CMSGuidedTour.jsx
+      - cmsTours.js
+      - autoplay slides
+      - image support
+      - localStorage “seen” state
+  4. Add guided tour buttons into:
+      - NavCMS
+      - HomeCMS
+  5. Refactor public nav to fetch CMS nav config.
+  6. Refactor public homepage to fetch CMS home config.
+  7. Rebuild NavCMS admin UI with:
+      - dynamic fields
+      - dependent dropdowns
+      - inline preview
+      - guided tour
+  8. Rebuild HomeCMS admin UI with:
+      - section builder
+      - layout selector
+      - report/news selectors
+      - inline preview
+      - guided tour
+  9. Add full preview routes:
+      - /admin/cms/preview/home
+      - /admin/cms/preview/navigation
+  10. Add publish buttons and active config logic.
+  11. Add fallback config so public site never breaks.
+  12. Test complete CMS flow:
+
+  - tour opens first time
+  - save draft
+  - preview updates
+  - publish
+  - public nav/home updates automatically.

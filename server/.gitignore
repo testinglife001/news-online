@@ -1,0 +1,8 @@
+.env
+.env.local
+.node/
+node_modules/
+coverage/
+logs/
+*.log
+data/seo-audit-history.json

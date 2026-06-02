@@ -1,0 +1,61 @@
+
+Save prompts like:
+
+mkdir prompts
+
+nano prompts/prompt-01.txt
+nano prompts/prompt-02.txt
+nano prompts/prompt-03.txt
+
+Or:
+
+touch prompts/prompt-01.txt
+touch prompts/prompt-02.txt
+touch prompts/prompt-03.txt
+Run with Codex CLI
+
+Example commands:
+
+codex run < prompts/prompt-01.txt
+codex run < prompts/prompt-02.txt
+codex run < prompts/prompt-03.txt
+
+Or:
+
+cat prompts/prompt-01.txt | codex run
+Run with Gemini CLI
+
+Example:
+
+gemini < prompts/prompt-01.txt
+gemini < prompts/prompt-02.txt
+gemini < prompts/prompt-03.txt
+
+Or:
+
+cat prompts/prompt-01.txt | gemini
+
+Recommended Workflow
+# Step 1
+git checkout -b seo-image-pipeline
+
+# Step 2
+mkdir prompts
+
+# Step 3
+nano prompts/prompt-01.txt
+
+# Step 4
+codex run < prompts/prompt-01.txt
+
+# Step 5
+review generated code
+
+# Step 6
+commit changes
+git add .
+git commit -m "Added EXIF/XMP metadata pipeline"
+
+# Step 7
+run next prompt
+codex run < prompts/prompt-02.txt

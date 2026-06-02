@@ -1,0 +1,276 @@
+• I analyzed the current working copy of E:\audwit\coding mern\news-portal. The repo is a combined news platform with:
+
+  - Express/Mongo backend at the project root
+  - React/Vite admin and older public client in client/
+  - Next.js public/news frontend in news-next/
+  - Many public-route governance/recommendation files recently added or modified
+
+  There are many modified and untracked files already present, so treat the current tree as an active work-in-progress.
+
+  Top-Level Structure
+
+  server.js
+  Main backend entry. Creates Express app, HTTP server, Socket.IO, CORS, body parsers, request logging, DB degraded-mode guard, route
+  registrations, health endpoint, cron jobs, Redis cleanup, and graceful shutdown.
+
+  package.json
+  Backend scripts and dependencies. Important scripts:
+
+  - npm run dev: backend with nodemon
+  - npm run client: Vite admin/client
+  - npm run next-dev: Next.js public app on port 3000
+  - npm run dev:all: backend + Vite + Next
+  - many public-routes:* scripts for telemetry, SLO, governance, recommendation, launch, and maintenance workflows
+
+  config/
+
+  - dbConnect.js: Mongo connection with primary URI, optional local fallback, degraded start mode
+  - cloudinary.js: Cloudinary media config
+
+  models/
+  Mongoose schemas. This is the first place to update when adding backend fields.
+
+  Main content models:
+
+  - newsModel.js: News, used by /api/news; has title, subtitle, slug, category/subCategory ObjectIds, tags, summary, description,
+    language, status, breaking/featured flags, audio fields, engagement fields
+  - articleModel.js: Article, used by /api/articles; richer SEO/media schema, category/subcategory refs, tags, featured image,
+    author, publish workflow, analytics, homepage flags, audio, engagement
+  - Report.js: long-form/report content; title, body, hero/inline images, live updates, status, category/subCategory, tags, SEO,
+    breaking/live fields, audio, engagement
+  - Post.js: simpler post model; title, slug, category/subCategory, image, content, excerpt, tags, meta, status, views
+  - Category.js, SubCategory.js, Tag.js: taxonomy
+  - userModel.js: users, roles, profile, saved articles, push subscriptions
+
+  Feature models:
+
+  - Comment.js, Notification.js, Poll.js, Ad.js, Analytics.js, DashboardStats.js, Language.js, HomeCMS.js, HomeSection.js,
+    eventModel.js
+
+  Public route governance/recommendation models:
+
+  - PublicRouteTelemetryEvent.js
+  - PublicRouteExperimentConfig.js
+  - PublicRouteWeeklyReport.js
+  - PublicRouteGovernanceLog.js
+  - PublicRouteLaunchCheckpoint.js
+  - PublicRouteRecommendationStrategy.js
+  - many archive, quality, feedback, backlog, override, review, report models
+
+  controllers/
+  Business logic for each API area. When adding fields, update controller create/update/read shaping here.
+
+  Important files:
+
+  - newsController.js: CRUD, approval, preview, breaking toggle, home news
+  - articleController.js: article CRUD, scraping, approval/rejection, recommendations
+  - reportController.js: reports, live updates, breaking reports
+  - postController.js: posts CRUD/search/approval
+  - categoryController.js: categories and subcategories
+  - authController.js: login/register
+  - commentController.js, notificationController.js, pollController.js, eventController.js
+  - publicRouteController.js: large controller for public-route telemetry, experiments, launch, productization, intelligence,
+    recommendation governance
+
+  routes/
+  Express endpoint declarations. server.js mounts them.
+
+  Main route map:
+
+  - /api/login, /api/register, /api/me from authRoutes.js
+  - /api/news, /api/news/home, /api/news/:slug from newsRoutes.js
+  - /api/articles, /api/articles/add, /api/articles/:slug, /api/articles/approve/:id from articleRoutes.js
+  - /api/categories/... from categoryRoutes.js
+  - /api/posts/... from postRoutes.js
+  - /api/reports/... from reportRoutes.js
+  - /api/search/... from searchRoutes.js
+  - /api/comments/... from commentRoutes.js
+  - /api/audio/... from audioRoutes.js
+  - /api/public-route-* from publicRouteRoutes.js
+
+  middlewares/
+
+  - authMiddleware.js: JWT auth and role checks
+  - rbacMiddleware.js: role/permission handling
+  - cacheMiddleware.js: Redis cache
+  - rateLimitMiddleware.js: comment/report limits
+  - publicRouteTelemetryMiddleware.js: telemetry validation and rate limiting
+
+  services/
+
+  - audioService.js, newsAudioRetryQueue.js: text-to-speech/audio retry logic
+  - emailService.js: email notifications
+  - elasticsearchService.js: search integration
+  - recommendationService.js: generic recommendations
+  - translationService.js: language/translation service
+  - publicRoute*Service.js: analytics, observability, retention, SLO, launch, productization, intelligence, recommendation logic
+
+  scripts/
+  Seeders, migrations, local Mongo helpers, public-route automation, launch/certification/monitoring scripts.
+
+  Backend Flow
+
+  Typical backend change path:
+
+  1. Update schema in models/X.js.
+  2. Update create/update logic in controllers/XController.js.
+  3. Update read/populate/select logic in the same controller if frontend needs the field.
+  4. Confirm endpoint exists or add one in routes/XRoutes.js.
+  5. If the field affects search/home/recommendations/audio/SEO, update related services or fetchHomeContract.
+  6. Update admin forms/list/detail pages.
+  7. Update public Next.js pages/components consuming that API.
+
+  Admin Panel: client/
+
+  This is a Vite React app.
+
+  client/src/App.jsx
+  Just renders AppRoutes.
+
+  client/src/routes/routes.jsx
+  Central route map for admin, author, and older public pages.
+
+  Admin routes include:
+
+  - /dashboard/admin
+  - /dashboard/admin/news
+  - /dashboard/admin/news/create
+  - /dashboard/admin/news/edit/:id
+  - /dashboard/admin/articles
+  - /dashboard/admin/articles/create
+  - /dashboard/admin/categories
+  - /dashboard/admin/subcategories
+  - /dashboard/admin/posts
+  - /dashboard/admin/cms/home
+  - /dashboard/admin/reports
+  - /dashboard/admin/voice-create
+  - /dashboard/admin/comments/moderation
+  - /dashboard/admin/analytics
+  - /dashboard/admin/events
+  - /dashboard/admin/polls
+
+  Important folders:
+
+  - client/src/pages/news/: admin news create/edit/list
+  - client/src/pages/article/: admin article create/list/details
+  - client/src/pages/category/: categories/subcategories
+  - client/src/pages/post/: posts
+  - client/src/pages/reports/: reports
+  - client/src/pages/admin/: dashboard/moderation
+  - client/src/pages/pub/: older public-facing React pages
+  - client/src/layout/: public/admin layout pieces
+  - client/src/components/: reusable UI, comments, polls, audio, voice, search, translation, PWA
+  - client/src/context/: global auth/store context
+  - client/src/utils/: token decoding/helpers
+
+  If you add model fields, the likely admin files to update are the relevant create/edit forms and list/detail views under client/
+  src/pages/<content-type>/.
+
+  Public Next.js App: news-next/
+
+  This is the main public frontend using Next.js app router.
+
+  Important files:
+
+  - news-next/app/layout.js: global layout; loads fonts, global CSS, Header, providers, notification bell, PWA pieces, install/
+    degraded banners
+  - news-next/app/page.js: public homepage; calls fetchHomeContract(API_BASE) and renders CatchyHome
+  - news-next/lib/apiBase.js: backend base URL from NEXT_PUBLIC_API_URL, default http://localhost:5000
+  - news-next/lib/homeContract.js: fetches /api/news, /api/articles, /api/categories/all, /api/posts, /api/homecms and normalizes
+    homepage sections
+
+  Public routes/folders:
+
+  - app/news/: news detail/list routes
+  - app/article/: article detail routes
+  - app/category/: category pages
+  - app/report/: report pages
+  - app/events/: events
+  - app/login, app/register, app/profile
+  - app/news-home, app/newshome, app/newsapp, app/news-app, app/bbchome, app/bbcone: several public route variants/skins
+  - app/dashboard/admin/debug/... and app/dashboard/admin/public-routes/...: admin/debug screens for public-route telemetry/
+    governance
+
+  Components:
+
+  - components/layout/Header.jsx: global public header/navigation
+  - components/home/: homepage modules such as CatchyHome, personalization rails, density toggle, telemetry strip
+  - components/news/, components/article/, components/category/, components/comments/, components/audio/, components/polls/
+  - components/route-modules/ and components/route-skins/: newer modular public-route UI system
+  - components/providers/: runtime, i18n, audio queue providers
+  - components/pwa/, components/notifications/
+
+  Next API proxy folders exist under news-next/app/api/ for:
+
+  - ads
+  - articles
+  - audio
+  - categories
+  - comments
+  - news
+  - reports
+  - videos
+
+  These are useful fallback/proxy layers when the public app cannot directly fetch the Express API.
+
+  Public Route / Governance Phase
+
+  A large newer subsystem exists around public route telemetry, experiments, recommendations, and governance.
+
+  Backend:
+
+  - routes/publicRouteRoutes.js
+  - controllers/publicRouteController.js
+  - services/publicRouteAnalyticsService.js
+  - services/publicRouteRecommendationService.js
+  - services/publicRouteLaunchService.js
+  - services/publicRouteSloService.js
+  - services/publicRouteRetentionService.js
+  - services/publicRouteIntelligenceService.js
+  - models/PublicRoute*.js
+
+  Frontend:
+
+  - news-next/lib/publicRouteTelemetry.js
+  - news-next/lib/publicRouteExperiments.js
+  - news-next/lib/publicRouteRecommendationStrategy.js
+  - news-next/components/home/RouteSessionTelemetry.jsx
+  - news-next/app/dashboard/admin/debug/public-route-*
+  - news-next/app/dashboard/admin/public-routes/
+
+  Docs/scripts:
+
+  - Many news-next/docs/public-route-phase-*.md
+  - scripts/publicRoute*.js
+  - news-next/scripts/publicRoute*.mjs
+
+  This subsystem is mostly operational/admin tooling, not core news CRUD, unless your changes affect route telemetry,
+  recommendations, or homepage personalization.
+
+  How To Plan Your Changes
+
+  For a new field on news/articles/reports/posts, use this order:
+
+  1. Model
+     Add the field to models/newsModel.js, articleModel.js, Report.js, or Post.js.
+  2. Controller write path
+     Update create and update functions in the matching controller so the field is accepted from req.body.
+  3. Controller read path
+     Make sure list/detail/home endpoints return the field. Also update .populate() if the field is a relation.
+  4. Admin panel
+     Add input fields to create/edit forms and render the field in list/detail pages under client/src/pages/....
+  5. Public Next.js
+     Update news-next pages/components that render this content. For homepage fields, check news-next/lib/homeContract.js and
+     components/home/*.
+  6. Search/SEO/home logic
+     If field affects SEO, search, homepage ordering, breaking/featured display, or recommendations, update:
+      - searchController.js
+      - utils/schemaGenerator.js
+      - news-next/lib/homeContract.js
+      - relevant recommendation/public-route services
+  7. Tests/scripts
+     Update smoke tests like test-smoke.js, API tests, or seed scripts if the field is required.
+
+  Main rule: backend model/controller changes alone are not enough here. Because this repo has two frontend surfaces, every content
+  field should be traced through backend API response, Vite admin form, and Next.js public renderer.
+  

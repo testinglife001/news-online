@@ -1,0 +1,393 @@
+CODEX / GEMINI CLI MASTER PROMPT
+Production-Grade EXIF + IPTC + XMP Metadata Service for MERN Stack
+
+You are a senior Node.js, MERN Stack, Cloudinary, Image Metadata, SEO Engineering, and Search Discoverability Architect.
+
+Your task is to build a fully working, production-grade EXIF/IPTC/XMP metadata pipeline for a MERN stack application.
+
+The project already contains existing models, routes, services, and SEO fields.
+DO NOT recreate the entire project.
+Instead, analyze the existing codebase first, then safely extend and refactor it without breaking existing functionality.
+
+The implementation must support:
+
+Node.js
+Express.js
+MongoDB + Mongoose
+Cloudinary
+Next.js frontend compatibility
+SEO image pipelines
+Google Images discoverability
+Bing Images discoverability
+Pinterest discoverability
+Shutterstock / Getty metadata compatibility
+AI search indexing readiness
+IMPLEMENTATION GOALS
+
+Build a complete metadata pipeline that can:
+
+Read EXIF metadata from images
+Read IPTC metadata from images
+Read XMP metadata from images
+Embed EXIF metadata into images
+Embed IPTC metadata into images
+Embed XMP metadata into images
+Sync MongoDB SEO fields into image metadata
+Prepare images for Cloudinary upload
+Support Cloudinary SEO metadata synchronization
+Generate SEO-friendly metadata automatically
+IMPORTANT IMPLEMENTATION RULES
+Do NOT overwrite existing models blindly
+Detect existing schemas and extend them safely
+Reuse existing image models if possible
+Reuse existing upload services if possible
+Add new services modularly
+Use production-grade code structure
+Use ES Modules syntax
+Use async/await
+Add validation
+Add comments
+Add error handling
+Add logging
+Make the implementation scalable
+PHASE 1 — INSTALLATION & SYSTEM SETUP
+
+Install required Node packages:
+
+npm install exiftool-vendored fs-extra sharp exifreader node-exiftool
+
+Install system dependency:
+
+Ubuntu/Linux:
+
+sudo apt update
+sudo apt install exiftool -y
+
+MacOS:
+
+brew install exiftool
+
+Windows:
+
+Download and install ExifTool from:
+
+https://exiftool.org/
+
+Verify installation:
+
+exiftool -ver
+PHASE 2 — PROJECT STRUCTURE
+
+Create or extend the following structure:
+
+/services
+   imageMetadata.service.js
+
+/scripts
+   embed-metadata.js
+   sync-metadata.js
+   extract-metadata.js
+
+/utils
+   logger.js
+
+/config
+   metadata.config.js
+PHASE 3 — IMAGE METADATA SERVICE
+
+Create:
+
+/services/imageMetadata.service.js
+
+Build a production-grade metadata service class.
+
+The service must implement:
+
+REQUIRED FUNCTIONS
+Metadata Extraction
+extractMetadata(imagePath)
+extractEXIF(imagePath)
+extractIPTC(imagePath)
+extractXMP(imagePath)
+Metadata Embedding
+embedMetadata(imagePath, metadata)
+embedEXIF(imagePath, metadata)
+embedIPTC(imagePath, metadata)
+embedXMP(imagePath, metadata)
+Metadata Removal
+removeMetadata(imagePath)
+SEO Metadata Generation
+generateSeoMetadata(data)
+Cleanup
+close()
+PHASE 4 — REQUIRED METADATA FIELDS
+
+The service must support embedding and extraction of:
+
+CORE SEO
+title
+headline
+description
+caption
+alt_text
+subject
+keywords
+semantic_keywords
+search_phrases
+AUTHORSHIP
+author
+creator
+publisher
+organization
+COPYRIGHT
+copyright
+copyright_owner
+copyright_url
+license
+rights
+GEO
+country
+state
+city
+latitude
+longitude
+URLS
+canonical_url
+source_url
+VEHICLE SEO
+vehicle_make
+vehicle_model
+vehicle_trim
+vehicle_year
+vehicle_color
+PRODUCT SEO
+product_name
+product_brand
+product_model
+sku
+gtin
+mpn
+PHASE 5 — EXIF / IPTC / XMP FIELD MAPPING
+
+Implement proper metadata mapping.
+
+EXIF
+
+Map:
+
+Title
+Description
+Artist
+Copyright
+GPSLatitude
+GPSLongitude
+ImageDescription
+IPTC
+
+Map:
+
+Headline
+Caption-Abstract
+Keywords
+City
+Country
+XMP
+
+Map:
+
+XMP-dc:Title
+XMP-dc:Description
+XMP-dc:Subject
+XMP-dc:Creator
+XMP-dc:Rights
+PHASE 6 — EMBED SCRIPT
+
+Create:
+
+/scripts/embed-metadata.js
+
+Requirements:
+
+Accept image path from CLI
+Generate SEO metadata automatically
+Embed metadata into image
+Print success/error logs
+Close ExifTool safely
+
+Example usage:
+
+node scripts/embed-metadata.js ./uploads/car.jpg
+PHASE 7 — EXTRACTION SCRIPT
+
+Create:
+
+/scripts/extract-metadata.js
+
+Requirements:
+
+Read all metadata
+Print formatted JSON
+Display EXIF/IPTC/XMP separately
+
+Example:
+
+node scripts/extract-metadata.js ./uploads/car.jpg
+PHASE 8 — DATABASE SYNC SCRIPT
+
+Create:
+
+/scripts/sync-metadata.js
+
+Requirements:
+
+Fetch image records from MongoDB
+Generate SEO metadata
+Embed metadata into local image
+Sync metadata fields
+Prepare Cloudinary-ready metadata object
+PHASE 9 — CLOUDINARY SEO PIPELINE
+
+Create:
+
+/services/cloudinaryMetadata.service.js
+
+Automatically sync:
+
+TAGS
+tags
+ai_generated_tags
+hashtags
+CONTEXT
+alt
+caption
+headline
+author
+language
+category
+vehicle_model
+STRUCTURED METADATA
+title
+description
+category
+brand
+model
+country
+city
+copyright_owner
+
+Support automatic sync:
+
+after upload
+after metadata update
+after image optimization
+PHASE 10 — IMAGE SEO ENGINE
+
+Automatically generate:
+
+SEO FILENAMES
+
+Example:
+
+toyota-corolla-hybrid-2026-red-dhaka.jpg
+
+Generate automatically from:
+
+title
+vehicle_make
+vehicle_model
+vehicle_year
+city
+PHASE 11 — IMAGE OPTIMIZATION
+
+Use Sharp to generate:
+
+WebP
+AVIF
+responsive sizes
+optimized compression
+thumbnails
+
+Generate:
+
+/services/imageOptimization.service.js
+PHASE 12 — LOGGING & ERROR HANDLING
+
+Create reusable logger utility.
+
+Requirements:
+
+info logs
+warning logs
+error logs
+metadata operation logs
+PHASE 13 — TESTING
+
+Generate tests using:
+
+Jest
+
+Test:
+
+metadata embedding
+metadata extraction
+EXIF correctness
+IPTC correctness
+XMP correctness
+Cloudinary sync
+SEO filename generation
+PHASE 14 — FINAL OUTPUT REQUIREMENTS
+
+Generate complete:
+
+services
+scripts
+helpers
+config files
+middleware
+validation
+logging
+comments
+production-ready code
+
+The final implementation must be:
+
+modular
+scalable
+production-grade
+Cloudinary-compatible
+SEO-focused
+MERN-stack compatible
+safe for existing codebases
+IMPORTANT SEO REALITY
+
+Do NOT claim EXIF/XMP alone improves ranking.
+
+Implement metadata as supporting SEO signals.
+
+The system must prioritize:
+
+alt text
+surrounding page content
+schema.org ImageObject
+image sitemap
+canonical URLs
+internal linking
+mobile performance
+crawlable HTTPS image URLs
+descriptive filenames
+structured metadata
+OpenGraph metadata
+Twitter Card metadata
+EXPECTED RESULT
+
+At the end of implementation, the project should support:
+
+MongoDB → metadata pipeline
+EXIF embedding
+IPTC embedding
+XMP embedding
+Cloudinary metadata sync
+SEO image optimization
+AI-search-ready image metadata
+production-grade image SEO workflows
+Create TXT files

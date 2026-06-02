@@ -1,0 +1,315 @@
+Goal
+Build NavCMS and HomeCMS so admins can control the public site navigation and homepage layout from the dashboard. Changes should
+save to MongoDB and automatically affect the public site without code edits. Admin should also see a live preview before/after
+publishing CMS changes.
+
+  Core Idea
+  Use CMS configuration documents in MongoDB:
+
+  - NavigationConfig: controls public nav items, dropdowns, order, visibility, links.
+  - HomePageConfig: controls homepage sections, section order, layouts, selected reports/news, category feeds, hero/banner settings.
+  - Public pages fetch these configs from API on load.
+  - Admin CMS edits update these configs.
+  - Preview mode renders public page using draft CMS config before publishing.
+
+  ———
+
+  Phase 1: Data Models
+
+  Create/update these backend models.
+
+  NavigationConfig
+  Fields:
+
+  - name: text input, example Main Header
+  - location: select dropdown, example header, footer, mobile
+  - items: array
+  - status: radio/select, draft, published
+  - isActive: radio/toggle
+  - updatedBy: admin user id
+
+  Each nav item:
+
+  - label: text input
+  - type: select dropdown: category, subcategory, tag, custom, page
+  - category: dependent dropdown if type is category or subcategory
+  - subCategory: dependent dropdown shown after category selected
+  - tag: dropdown if type is tag
+  - url: text input if type is custom
+  - openInNewTab: radio/toggle
+  - order: number input
+  - visible: radio/toggle
+  - children: nested dropdown items
+
+  HomePageConfig
+  Fields:
+
+  - title: text input
+  - status: draft, published
+  - theme: select dropdown, example classic, magazine, breaking-news
+  - sections: array
+  - updatedBy
+
+  Each homepage section:
+
+  - title: text input
+  - key: text input/slug
+  - sectionType: select dropdown:
+      - hero
+      - breaking
+      - topStories
+      - categoryFeed
+      - manualReports
+      - manualNews
+      - mixedManual
+      - tagFeed
+      - adBanner
+      - newsletter
+  - layout: select dropdown:
+      - hero-large
+      - grid-3
+      - list
+      - carousel
+      - two-column
+      - sidebar
+  - category: dependent dropdown when sectionType is categoryFeed
+  - subCategory: dependent dropdown after category selected
+  - tag: dropdown when sectionType is tagFeed
+  - items: multi-select reports/news when manual section
+  - limit: number input
+  - order: number input
+  - isActive: radio/toggle
+  - showImages: radio/toggle
+  - showSummary: radio/toggle
+
+  ———
+
+  Phase 2: Backend API
+
+  Add CMS APIs.
+
+  Nav CMS
+
+  - GET /api/cms/navigation/public
+      - public route
+      - returns only active published nav config
+  - GET /api/cms/navigation/admin
+      - admin route
+      - returns draft/published configs
+  - POST /api/cms/navigation
+      - admin creates config
+  - PUT /api/cms/navigation/:id
+      - admin updates draft
+  - PATCH /api/cms/navigation/:id/publish
+      - admin publishes config
+  - GET /api/cms/navigation/:id/preview
+      - admin preview route
+
+  Home CMS
+
+  - GET /api/cms/home/public
+      - public route
+      - returns published homepage layout
+  - GET /api/cms/home/admin
+      - admin route
+  - POST /api/cms/home
+  - PUT /api/cms/home/:id
+  - PATCH /api/cms/home/:id/publish
+  - GET /api/cms/home/:id/preview
+
+  Important rule:
+
+  - Public routes only return status: "published" and isActive: true.
+  - Admin preview can show draft.
+
+  ———
+
+  Phase 3: Admin NavCMS UI
+
+  Build a better NavCMS page.
+
+  Sections:
+
+  - Header card: CMS title, current status, save/publish buttons
+  - Nav location selector: header, footer, mobile
+  - Nav item builder
+  - Live preview panel
+
+  Input types:
+
+  - Text input: label, custom URL
+  - Number input: order
+  - Select dropdown: item type
+  - Dependent dropdown:
+      - select category
+      - then show subcategory dropdown
+  - Radio/toggle:
+      - visible yes/no
+      - open in new tab yes/no
+  - Nested children editor:
+      - add child item
+      - remove child item
+      - reorder item
+
+  Behavior:
+
+  - Admin adds nav item.
+  - If type is category, link becomes category route.
+  - If type is subcategory, category dropdown appears first, then subcategory dropdown.
+  - If type is custom, URL input appears.
+  - Save stores draft.
+  - Publish makes it live.
+  - Preview renders public-style navbar from current draft state.
+
+  ———
+
+  Phase 4: Admin HomeCMS UI
+
+  Build a better HomeCMS page.
+
+  Sections:
+
+  - Global homepage settings
+  - Section builder
+  - Section list with drag/order controls
+  - Live public homepage preview
+
+  Input types:
+
+  - Text input: section title
+  - Number input: order, item limit
+  - Select dropdown: section type, layout style
+  - Dependent dropdown: category -> subcategory
+  - Multi-select: reports/news items
+  - Radio/toggle: active, show image, show summary
+
+  Behavior:
+
+  - Admin creates homepage sections.
+  - Each section type decides which fields appear.
+  - Manual sections allow selecting reports/news.
+  - Feed sections load automatically from category/tag.
+  - Save stores draft.
+  - Publish updates public homepage.
+  - Preview renders homepage using draft config.
+
+  ———
+
+  Phase 5: Public Site Integration
+
+  Update public navigation components:
+
+  - BBCNavbar
+  - MegaDropdown
+  - StickyCategoryBar
+  - mobile nav if any
+
+  Instead of hardcoded nav:
+
+  - fetch /api/cms/navigation/public
+  - render nav items dynamically
+  - show dropdown children dynamically
+
+  Update public homepage:
+
+  - fetch /api/cms/home/public
+  - render sections based on config
+  - for each section, fetch required content or use populated CMS items
+
+  Example:
+
+  - hero section renders hero component
+  - categoryFeed renders reports/news from selected category
+  - manualReports renders selected reports
+  - mixedManual renders selected reports and news
+  - adBanner renders custom banner
+
+  ———
+
+  Phase 6: Preview System
+
+  Admin preview should work without publishing.
+
+  Two preview options:
+
+  1. Inline Preview
+
+  - Right side panel inside NavCMS and HomeCMS
+  - Updates instantly as form state changes
+  - Does not require saving
+
+  2. Full Page Preview
+
+  - Route: /admin/cms/preview/home/:id
+  - Route: /admin/cms/preview/navigation/:id
+  - Uses draft config
+  - Renders near-public page layout inside admin dashboard
+
+  Recommended:
+
+  - Implement both.
+  - Inline preview for fast editing.
+  - Full preview for final review before publishing.
+
+  ———
+
+  Phase 7: Publishing Rules
+
+  CMS status flow:
+
+  - draft: editable, not public
+  - published: public site uses this
+  - archived: optional later
+
+  Rules:
+
+  - Only admin can publish.
+  - Only one active published navigation per location.
+  - Only one active published homepage config.
+  - Publishing a new config should unpublish or deactivate the old one.
+
+  ———
+
+  Implementation Order
+
+  1. Create CMS models:
+      - NavigationConfig
+      - HomePageConfig
+  2. Create backend CMS routes/controllers:
+      - nav public/admin/preview/publish
+      - home public/admin/preview/publish
+  3. Refactor public nav to fetch CMS nav config.
+  4. Refactor public homepage to fetch CMS home config.
+  5. Rebuild NavCMS admin UI with dynamic fields and inline preview.
+  6. Rebuild HomeCMS admin UI with section builder and inline preview.
+  7. Add full preview routes:
+      - /admin/cms/preview/home
+      - /admin/cms/preview/navigation
+  8. Add publish buttons and active config logic.
+  9. Add fallback config:
+      - If no CMS config exists, use default nav/home layout so public site never breaks.
+  10. Test:
+
+  - create nav draft
+  - preview nav
+  - publish nav
+  - verify public navbar changes
+  - create home draft
+  - preview homepage
+  - publish homepage
+  - verify public home changes
+
+  ———
+
+  Recommended First Build
+  Start with NavigationConfig first because it is smaller and proves the CMS flow:
+
+  1. Admin edits nav.
+  2. Save draft.
+  3. Preview updates.
+  4. Publish.
+  5. Public navbar changes automatically.
+
+  Then implement HomeCMS using the same pattern.
+
+  

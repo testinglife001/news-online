@@ -1,0 +1,37 @@
+IMAGE SEO PIPELINE SUMMARY
+
+Scope:
+- MongoDB SEO fields -> image metadata pipeline
+- EXIF, IPTC, and XMP extraction and embedding
+- Cloudinary metadata synchronization
+- SEO filename generation
+- Sharp-based image optimization
+- Structured logging and error handling
+- Jest validation for metadata, Cloudinary, and optimization flows
+
+Implemented modules:
+- server/services/imageMetadata.service.js
+- server/services/cloudinaryMetadata.service.js
+- server/services/imageOptimization.service.js
+- server/services/cloudinary.service.js
+- server/services/imageSeo.service.js
+- server/utils/logger.js
+- server/config/metadata.config.js
+- scripts/embed-metadata.js
+- scripts/extract-metadata.js
+- scripts/sync-metadata.js
+
+Behavior:
+- Metadata is generated from existing SEO fields and written into EXIF, IPTC, and XMP.
+- Cloudinary payloads sync tags, context, and structured metadata after upload, after metadata update, and after optimization.
+- SEO filenames are derived from title, vehicle/product metadata, city, and related fields.
+- Sharp generates WebP, AVIF, responsive derivatives, optimized compression, and thumbnails.
+
+SEO constraints:
+- EXIF/XMP are supporting signals, not ranking guarantees.
+- Primary SEO signals remain alt text, surrounding content, schema.org ImageObject, image sitemaps, canonical URLs, internal links, mobile performance, crawlable HTTPS URLs, descriptive filenames, and OpenGraph/Twitter metadata.
+
+Validation:
+- Jest suites pass for metadata embedding, extraction, Cloudinary sync, SEO filename generation, and optimization.
+- The codebase was extended in place to preserve existing models and service contracts.
+

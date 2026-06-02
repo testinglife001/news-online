@@ -1,0 +1,52 @@
+<!-- PRIMARY META -->
+<title>{{ seo_title }}</title>
+<meta name="description" content="{{ meta_description }}">
+<meta name="keywords" content="{{ meta_keywords }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="robots" content="{{ robots_string }}">
+<meta name="author" content="{{ author }}">
+<meta name="language" content="{{ language }}">
+
+<!-- VERIFICATION -->
+{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">{% endif %}
+{% if bing_verification %}<meta name="msvalidate.01" content="{{ bing_verification }}">{% endif %}
+{% if baidu_verification %}<meta name="baidu-site-verification" content="{{ baidu_verification }}">{% endif %}
+{% if yandex_verification %}<meta name="yandex-verification" content="{{ yandex_verification }}">{% endif %}
+
+<!-- OPEN GRAPH -->
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_description }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:alt" content="{{ og_image_alt }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:site_name" content="{{ og_site_name }}">
+<meta property="og:locale" content="{{ og_locale }}">
+
+<!-- TWITTER CARDS -->
+<meta name="twitter:card" content="{{ twitter_card_type }}">
+<meta name="twitter:title" content="{{ twitter_title }}">
+<meta name="twitter:description" content="{{ twitter_description }}">
+<meta name="twitter:image" content="{{ twitter_image }}">
+{% if twitter_site %}<meta name="twitter:site" content="{{ twitter_site }}">{% endif %}
+{% if twitter_creator %}<meta name="twitter:creator" content="{{ twitter_creator }}">{% endif %}
+
+<!-- GEO -->
+{% if latitude %}<meta name="geo.position" content="{{ latitude }};{{ longitude }}">{% endif %}
+{% if country %}<meta name="geo.region" content="{{ country }}">{% endif %}
+{% if city %}<meta name="geo.placename" content="{{ city }}">{% endif %}
+
+<!-- ANALYTICS -->
+{% if google_analytics_id %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ google_analytics_id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ google_analytics_id }}');</script>
+{% endif %}
+
+<!-- JSON-LD SCHEMA -->
+{% if schema_json %}
+<script type="application/ld+json">{{ schema_json|safe }}</script>
+{% endif %}
+
+<!-- SITEMAP FEEDS -->
+<link rel="alternate" type="application/rss+xml" title="{{ site_name }} RSS" href="/feed/rss/">
+<link rel="alternate" type="application/atom+xml" title="{{ site_name }} Atom" href="/feed/atom/">

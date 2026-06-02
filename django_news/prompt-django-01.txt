@@ -1,0 +1,286 @@
+Below is a copy-paste ready MASTER PROMPT you can use with Codex / Gemini CLI / any AI dev agent to generate your full Django SEO + Image Metadata system (Python 3.11.8 compatible).
+
+🚀 MASTER PROMPT — DJANGO SEO + IMAGE METADATA PLATFORM (PYTHON 3.11.8)
+You are a senior backend architect + Django + SEO + image metadata engineering expert.
+Build a production-grade Django 4.x project (Python 3.11.8 compatible) for a next-generation SEO publishing system that supports:
+Advanced SEO content modeling
+Google/Bing/Pinterest image discoverability
+EXIF / IPTC / XMP image metadata embedding
+Cloudinary integration
+JSON-LD structured data generation
+React frontend compatibility (API-first)
+High-performance media pipeline
+🧱 PROJECT NAME
+seo_media_platform
+⚙️ TECH STACK (STRICT VERSIONS — PYTHON 3.11.8 COMPATIBLE)
+
+Use ONLY stable versions compatible with Python 3.11.8:
+
+Backend
+Django==4.2.11
+djangorestframework==3.15.2
+django-cors-headers==4.4.0
+django-filter==24.2
+psycopg2-binary==2.9.9
+gunicorn==22.0.0
+python-dotenv==1.0.1
+Image + Metadata Processing
+Pillow==10.4.0
+piexif==1.1.3
+exifread==3.0.0
+python-xmp-toolkit==2.0.2
+exiftool-vendored==0.2.0
+Cloudinary
+cloudinary==1.40.0
+django-cloudinary-storage==0.3.0
+Async / Background Jobs
+celery==5.4.0
+redis==5.0.8
+Utilities
+requests==2.32.3
+slugify==0.0.1
+
+🧠 PROJECT GOAL
+
+Build a fully SEO-optimized publishing + image intelligence platform that:
+
+CONTENT FEATURES
+Articles / News / Reports / Blogs
+Full SEO metadata system
+OpenGraph + Twitter Cards
+JSON-LD schema auto-generation
+Internal linking system
+Canonical URL management
+IMAGE FEATURES
+Upload images from API
+Store locally + Cloudinary
+Embed metadata INSIDE image files:
+EXIF
+IPTC
+XMP
+Auto-generate SEO filenames
+Auto-generate alt text + captions
+Image sitemap support
+WebP + AVIF optimization
+🧱 ARCHITECTURE REQUIREMENTS
+1. Django Apps
+
+Create modular apps:
+
+core/
+seo/
+articles/
+images/
+media_pipeline/
+cloudinary_integration/
+metadata_engine/
+2. CORE MODELS (MANDATORY)
+SEOContentBaseModel
+
+Must include:
+
+title
+slug
+content
+excerpt
+seo_title
+meta_description
+meta_keywords
+focus_keyword
+canonical_url
+robots_index
+og_* fields
+twitter_* fields
+schema_json
+internal_links
+external_links
+SEOImageModel
+
+Must include:
+
+image file
+seo_filename
+alt_text
+caption
+description
+keywords
+author
+copyright
+location fields
+EXIF storage JSON
+IPTC storage JSON
+XMP storage JSON
+🖼️ IMAGE METADATA PIPELINE (CRITICAL)
+
+Create service:
+
+services/image_metadata_service.py
+
+It must support:
+
+EXIF
+extract_exif()
+embed_exif()
+IPTC
+extract_iptc()
+embed_iptc()
+XMP
+extract_xmp()
+embed_xmp()
+SEO GENERATION
+generate_alt_text()
+generate_caption()
+generate_seo_filename()
+generate_keywords()
+☁️ CLOUDINARY PIPELINE
+
+Implement:
+
+Auto-upload after image save
+Sync metadata:
+tags
+context
+structured_metadata
+
+Example context:
+
+{
+  "alt": "...",
+  "caption": "...",
+  "author": "...",
+  "category": "...",
+  "language": "en"
+}
+🧾 SEO REQUIREMENTS
+
+Every content page MUST generate:
+
+Meta Tags
+title
+description
+keywords
+canonical URL
+OpenGraph
+og:title
+og:description
+og:image
+Twitter Cards
+twitter:title
+twitter:image
+JSON-LD
+
+Support:
+
+Article
+NewsArticle
+BlogPosting
+ImageObject
+🗺️ SITEMAP SYSTEM
+
+Generate:
+
+sitemap.xml
+image-sitemap.xml
+news-sitemap.xml
+⚡ IMAGE OPTIMIZATION
+
+Use Pillow to generate:
+
+WebP version
+AVIF version
+thumbnails
+responsive sizes
+🔍 SEARCH ENGINE TARGETS
+
+System must be optimized for:
+
+Google Search
+Google Images
+Bing
+Yahoo
+DuckDuckGo
+Pinterest
+Shutterstock (metadata compatibility)
+Getty Images (metadata compatibility)
+🧪 COMMANDS TO IMPLEMENT
+
+Create Django management commands:
+
+python manage.py embed_metadata
+python manage.py sync_cloudinary
+python manage.py generate_sitemaps
+🧠 CELERY TASKS
+
+Create async jobs:
+
+image processing
+metadata embedding
+cloudinary sync
+sitemap updates
+🔐 SEO RULES (IMPORTANT)
+
+Do NOT assume:
+
+EXIF alone improves ranking
+
+REAL ranking factors:
+
+alt text
+page content
+schema markup
+backlinks
+page speed
+mobile optimization
+image filename
+sitemap inclusion
+📦 FINAL OUTPUT REQUIREMENTS
+
+Generate:
+
+Full Django project structure
+All models
+All services
+All serializers (DRF)
+All views (API-first)
+Celery setup
+Cloudinary integration
+EXIF/IPTC/XMP pipeline
+SEO automation layer
+Sitemap generation
+Example API endpoints
+Production-ready settings
+🚀 GOAL
+
+The final system must be:
+
+Production ready
+Scalable
+SEO optimized
+Image search optimized
+Cloudinary integrated
+AI-search ready
+Extensible for React frontend
+
+If you want next step, I can also generate:
+
+✅ 
+Full Django project folder structure
+✅ 
+React frontend SEO CMS
+✅ 
+Cloudinary upload API
+✅ 
+EXIF/XMP embedding service code
+✅ Or a 
+full monorepo (Django + React + Node hybrid SEO engine)
+
+now rewrite create and generate the PromPt for the mern stack Project
+
+
+i want to build a mern  Project with advanced seo oPtimized and most search friendly in different search engines  content and image and content with image so that it can be visible for matching search text for content and image and for both content and image.  
+understand that search engines do not rank images because of EXIF/XMP metadata alone. Google, Bing, Baidu, Yahoo, and DuckDuckGo,
+primarily use:
+
+
+
+

@@ -1,0 +1,55 @@
+.breaking-bar {
+  background: #b80000;
+  color: white;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 45px;
+  font-weight: 600;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: #8f0000;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.pulse {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: pulseAnim 1.5s infinite;
+}
+
+@keyframes pulseAnim {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  50% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.7; }
+}
+
+.ticker {
+  flex: 1;
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scroll 30s linear infinite;
+}
+
+.ticker-track a {
+  color: white;
+  text-decoration: none;
+  margin-right: 50px;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}

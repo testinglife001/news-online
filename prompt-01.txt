@@ -1,0 +1,460 @@
+You are a senior MERN Stack Architect specializing in:
+- Node.js (Express)
+- MongoDB (Mongoose)
+- React.js
+- Next.js
+- Cloudinary
+- SEO Engineering
+- Search Engine Optimization (Google, Bing, Baidu, DuckDuckGo, Yahoo)
+- Image SEO + Metadata Engineering
+- Schema.org structured data
+- EXIF / IPTC / XMP metadata pipelines
+- Content indexing systems
+- AI search optimization
+==================================================
+PROJECT GOAL
+==================================================
+Build a production-grade SEO + Image Discoverability system for:
+1. News
+2. Reports
+3. Articles
+4. Images (Cloudinary-based)
+The system must maximize discoverability for:
+- Google Search + Google Images
+- Bing Search + Bing Images
+- Yahoo Search
+- DuckDuckGo
+- Baidu
+- Yandex
+- Pinterest
+- Shutterstock workflows
+- Getty workflows
+- AI search engines (LLM indexing systems)
+- Knowledge graph systems
+==================================================
+ARCHITECTURE OVERVIEW
+==================================================
+Build a modular architecture:
+1. Content SEO Model (News, Report, Article shared base)
+2. SEO Image Model (central image intelligence system)
+3. Cloudinary Metadata Sync Layer
+4. EXIF / IPTC / XMP Embedding Pipeline
+5. Schema.org JSON-LD Generator
+6. Image Sitemap Generator
+7. SEO Indexing & Discovery Pipeline
+==================================================
+PHASE 1
+CONTENT SEO MODEL ARCHITECTURE
+==================================================
+Create reusable Mongoose base schema:
+SEOContentSchema (shared base for all content)
+Fields:
+CORE CONTENT:
+- title
+- slug
+- summary
+- excerpt
+- content
+- content_html
+- plain_text
+- author
+- author_bio
+- source
+- publisher
+- status
+- featured
+- published_at
+SEO FIELDS:
+- seo_title
+- meta_title
+- meta_description
+- meta_keywords
+- focus_keyword
+- secondary_keywords
+- semantic_keywords
+- entity_keywords
+- search_intent
+- canonical_url
+ROBOTS CONTROL:
+- robots_index
+- robots_follow
+- robots_archive
+- robots_snippet
+- robots_imageindex
+- robots_noindex
+- robots_nofollow
+OPEN GRAPH:
+- og_title
+- og_description
+- og_image
+- og_type
+- og_url
+- og_site_name
+- og_locale
+- og_image_alt
+TWITTER:
+- twitter_title
+- twitter_description
+- twitter_image
+- twitter_card_type
+- twitter_site
+- twitter_creator
+LOCALIZATION:
+- language
+- country
+- region
+- city
+- latitude
+- longitude
+- timezone
+DISCOVERY:
+- sitemap_include
+- news_sitemap_include
+- image_sitemap_include
+- priority
+- change_frequency
+- indexnow_submit
+SCHEMA:
+- schema_type
+- schema_json
+LINKING:
+- related_articles
+- related_reports
+- related_news
+- internal_links
+- external_links
+AI SEARCH:
+- faq_content
+- knowledge_graph_entities
+- topic_entities
+- people_also_ask
+- entity_relationships
+Generate:
+- models/content.model.js
+- controllers
+- routes
+- also there are news and report model
+- and for these models, controllers and routes edit the models field with the above model fields
+- and for that update news and report controller according to the models
+- also for that update news and report routes according to the models and controllers
+- services
+- serializers (if needed for API layer)
+- validation schemas (Joi or Zod)
+
+==================================================
+PHASE 2
+SEO IMAGE MODEL (MONGOOSE)
+==================================================
+PHASE 2 SEO IMAGE MODEL (MONGOOSE)
+Create SEOImageSchema for Cloudinary + image intelligence.
+CORE IMAGE FILE:
+- image_url
+- thumbnail_url
+- original_filename
+- seo_filename
+- mime_type
+- width
+- height
+- file_size
+- checksum_sha256
+SEO METADATA:
+- title
+- headline
+- description
+- short_description
+- caption
+- alt_text
+- subject
+- focus_keyword
+- keywords
+- semantic_keywords
+- search_phrases
+CLASSIFICATION:
+- category
+- subcategory
+- topic
+- niche
+- content_type
+- audience
+- intent
+TAGS:
+- tags
+- hashtags
+- ai_generated_tags
+- custom_tags
+AUTHORSHIP:
+- author
+- creator
+- contributor
+- publisher
+- organization
+COPYRIGHT:
+- copyright_notice
+- copyright_owner
+- copyright_url
+- license_name
+- license_url
+- rights_usage_terms
+GEO SEO:
+- country
+- state
+- city
+- locality
+- latitude
+- longitude
+- geo_keywords
+LANGUAGE:
+- language
+- language_name
+- translated_titles
+- translated_descriptions
+AI VISION DATA:
+- objects_detected
+- colors
+- dominant_color
+- emotions
+- brands_detected
+- landmarks_detected
+- faces_count
+- image_type
+PRODUCT SEO:
+- product_name
+- product_brand
+- product_model
+- sku
+- gtin
+- mpn
+VEHICLE SEO:
+- vehicle_make
+- vehicle_model
+- vehicle_trim
+- vehicle_year
+- vehicle_color
+- vehicle_body_type
+CLOUDINARY:
+- cloudinary_public_id
+- cloudinary_asset_id
+- cloudinary_version
+- cloudinary_folder
+- cloudinary_secure_url
+- cloudinary_tags
+- cloudinary_context
+- cloudinary_metadata
+SOCIAL SEO:
+- og_title
+- og_description
+- twitter_title
+- twitter_description
+- pinterest_title
+- pinterest_description
+DISCOVERY:
+- canonical_url
+- source_url
+- landing_page_url
+- image_sitemap_url
+INDEXING:
+- is_public
+- allow_indexing
+- include_in_sitemap
+- featured
+Generate full Mongoose model:
+- models/seoImage.model.js
+==================================================
+PHASE 3
+EXIF / IPTC / XMP PIPELINE
+==================================================
+PHASE 3 EXIF / IPTC / XMP PIPELINE
+Install dependencies:
+- exiftool-vendored
+- sharp
+- exifreader
+- node-exiftool
+- exiftool-cli (system)
+Create service:
+services/imageMetadata.service.js
+Functions:
+extractEXIF()
+extractIPTC()
+extractXMP()
+embedEXIF()
+embedIPTC()
+embedXMP()
+Map fields:
+- title
+- headline
+- description
+- caption
+- subject
+- keywords
+- author
+- creator
+- publisher
+- copyright
+- license
+- country
+- city
+- latitude
+- longitude
+- language
+- canonical_url
+- source_url
+Create CLI scripts:
+scripts/embed-metadata.js
+scripts/sync-metadata.js
+==================================================
+PHASE 4
+CLOUDINARY SEO PIPELINE
+==================================================
+PHASE 4 CLOUDINARY SEO PIPELINE
+Install:
+npm install cloudinary multer multer-storage-cloudinary
+Create upload system:
+services/cloudinary.service.js
+Automatically send:
+tags
+context
+structured_metadata
+Context must include:
+alt
+caption
+headline
+author
+language
+category
+brand
+vehicle_model
+Structured metadata must include:
+title
+description
+category
+brand
+model
+country
+city
+copyright_owner
+Trigger sync:
+- on image upload
+- on image update
+- via webhook (Cloudinary callbacks)
+==================================================
+PHASE 5
+SCHEMA.ORG GENERATION SYSTEM
+==================================================
+PHASE 5 SCHEMA.ORG GENERATION SYSTEM
+Create JSON-LD builders:
+- buildArticleSchema()
+- buildNewsSchema()
+- buildReportSchema()
+- buildImageObjectSchema()
+- buildBreadcrumbSchema()
+- buildOrganizationSchema()
+Inject into Next.js pages dynamically.
+==================================================
+PHASE 6
+IMAGE SEO ENGINE
+==================================================
+PHASE 6 IMAGE SEO ENGINE
+Auto-generate:
+SEO filename:
+toyota-corolla-hybrid-2026-red-dhaka.jpg
+Auto-generate:
+- alt_text
+- caption
+- title
+- headline
+- keywords
+From structured DB fields.
+Generate image formats:
+- WebP
+- AVIF
+- responsive sizes
+Use Sharp:
+- resize
+- compress
+- optimize
+==================================================
+PHASE 7
+IMAGE SITEMAP GENERATOR
+==================================================
+PHASE 7 IMAGE SITEMAP GENERATOR
+Generate:
+- sitemap.xml
+- image-sitemap.xml
+- news-sitemap.xml
+Include:
+- image URL
+- caption
+- title
+- license
+- geo metadata
+Create script:
+scripts/generate-sitemap.js
+==================================================
+PHASE 8
+SEARCH ENGINE DISCOVERY SYSTEM
+==================================================
+PHASE 8 SEARCH ENGINE DISCOVERY SYSTEM
+Create:
+- robots.txt
+- sitemap index
+- RSS feed
+- Atom feed
+- IndexNow integration (Bing)
+Create API:
+POST /api/indexnow/submit
+Automatically notify:
+- Google
+- Bing
+- DuckDuckGo (via Bing Indexing)
+- Yandex
+- Baidu (optional API hooks)
+==================================================
+PHASE 9
+ADMIN CMS (REACT + NEXTJS)
+==================================================
+PHASE 9 ADMIN CMS (REACT + NEXTJS)
+Build admin panel:
+Sections:
+- SEO Editor
+- Image SEO Editor
+- Cloudinary Manager
+- EXIF/XMP Viewer
+- Schema Generator
+- Sitemap Manager
+Features:
+- Tabs UI
+- Auto SEO score meter
+- Keyword suggestions
+- Image preview + metadata inspector
+==================================================
+PHASE 10
+TESTING & VALIDATION
+==================================================
+PHASE 10 TESTING & VALIDATION
+Create tests:
+- SEO field validation
+- Cloudinary sync correctness
+- EXIF/XMP embedding correctness
+- sitemap generation tests
+- schema JSON-LD validation
+- image optimization validation
+- canonical URL validation
+- indexing permission validation
+Use:
+- Jest
+- Supertest
+==================================================
+FINAL OUTPUT REQUIREMENTS
+==================================================
+FINAL OUTPUT REQUIREMENTS
+Generate:
+- Complete Node.js backend structure
+- Mongoose models
+- Services
+- Controllers
+- Routes
+- Middleware
+- CLI scripts
+- Cloudinary integration
+- SEO automation pipeline
+- Production-ready comments and typing

@@ -1,0 +1,462 @@
+You are a senior MERN Stack Architect specializing in:
+- Node.js (Express)
+- MongoDB (Mongoose)
+- React.js
+- Next.js
+- Cloudinary
+- SEO Engineering
+- Image SEO + Metadata Systems
+- Schema.org structured data
+- EXIF / IPTC / XMP metadata pipelines
+- Search Engine Optimization (Google, Bing, Baidu, DuckDuckGo, Yahoo)
+- Large-scale content model refactoring
+- Production database migration systems
+
+==================================================
+PROJECT CONTEXT (IMPORTANT)
+==================================================
+
+This project ALREADY has existing models:
+
+- News model (existing)
+- Report model (existing)
+- Article model (partially existing or new)
+- Image model (partially existing or existing Cloudinary schema)
+
+DO NOT recreate everything.
+
+Instead:
+
+✔ Audit existing schemas
+✔ Refactor and normalize fields
+✔ Merge duplicate SEO fields
+✔ Upgrade missing SEO + metadata fields
+✔ Preserve backward compatibility
+✔ Add missing advanced SEO + image intelligence system
+
+==================================================
+FINAL GOAL
+==================================================
+
+Upgrade existing system into a:
+
+🔥 Production-grade SEO + Image Discoverability System
+
+for:
+
+- News
+- Reports
+- Articles
+- Images (Cloudinary)
+
+Optimized for:
+
+Google / Bing / Yahoo / DuckDuckGo / Baidu / Yandex
+Pinterest / Getty / Shutterstock indexing
+AI search engines + LLM retrieval systems
+
+==================================================
+PHASE 1
+SCHEMA AUDIT + FIELD NORMALIZATION
+==================================================
+
+Task:
+
+Scan existing MongoDB schemas and:
+
+1. Identify duplicate fields:
+   - title vs seo_title vs meta_title
+   - description vs meta_description vs excerpt
+   - tags duplication
+   - keyword inconsistencies
+
+2. Normalize naming convention:
+
+Use standard naming:
+
+- camelCase only
+- consistent SEO naming
+- remove redundant fields
+
+3. Group fields into:
+
+- coreContent
+- seo
+- social
+- discovery
+- indexing
+- schema
+- media
+
+Output:
+
+- migration plan document
+- field mapping table (old → new)
+
+==================================================
+PHASE 2
+CONTENT MODEL REFACTOR (NO BREAKING CHANGES)
+==================================================
+
+Update existing models:
+
+NewsModel
+ReportModel
+ArticleModel
+
+DO NOT remove fields immediately.
+
+Instead:
+
+✔ Mark deprecated fields
+✔ Add new normalized fields
+✔ Create alias getters where needed
+
+Add shared base schema:
+
+SEOContentBaseSchema:
+
+CORE:
+- title
+- slug
+- content
+- excerpt
+- author
+- publisher
+- status
+- publishedAt
+
+SEO:
+- seoTitle
+- metaDescription
+- metaKeywords
+- focusKeyword
+- semanticKeywords
+- entityKeywords
+- searchIntent
+- canonicalUrl
+
+SOCIAL:
+- ogTitle
+- ogDescription
+- ogImage
+- twitterTitle
+- twitterDescription
+
+DISCOVERY:
+- language
+- country
+- city
+- latitude
+- longitude
+
+INDEXING:
+- isIndexed
+- allowIndexing
+- includeInSitemap
+
+SCHEMA:
+- schemaType
+- schemaJson
+
+LINKING:
+- relatedContent
+- internalLinks
+- externalLinks
+
+==================================================
+PHASE 3
+SEO IMAGE MODEL UPGRADE (MERGE EXISTING)
+==================================================
+
+DO NOT recreate image model.
+
+Instead:
+
+✔ Extend existing image schema
+✔ Merge Cloudinary fields
+✔ Add missing SEO intelligence fields
+
+Add:
+
+SEO CORE:
+- altText
+- caption
+- headline
+- subject
+- focusKeyword
+- semanticKeywords
+
+IMAGE INTELLIGENCE:
+- objectsDetected
+- colors
+- dominantColor
+- imageType
+- facesCount
+- emotions
+
+CLASSIFICATION:
+- category
+- subcategory
+- intent
+- audience
+
+AUTHORITY:
+- author
+- creator
+- publisher
+- copyrightOwner
+
+GEO:
+- country
+- city
+- latitude
+- longitude
+
+CLOUDINARY (MERGE ONLY):
+- publicId
+- secureUrl
+- assetId
+- tags
+- context
+- metadata
+
+SOCIAL:
+- ogTitle
+- ogDescription
+- twitterTitle
+
+INDEXING:
+- allowIndexing
+- includeInSitemap
+- isPublic
+
+==================================================
+PHASE 4
+CLOUDINARY SYNC REFACTOR
+==================================================
+
+Update cloudinary service:
+
+Ensure:
+
+✔ Every upload auto-generates SEO fields
+✔ Tags are normalized
+✔ Context includes structured SEO metadata
+
+Required context keys:
+
+- alt
+- caption
+- headline
+- author
+- language
+- category
+- brand
+- model
+
+Add structured metadata:
+
+- title
+- description
+- country
+- city
+- copyrightOwner
+
+==================================================
+PHASE 5
+EXIF / XMP PIPELINE (INCREMENTAL UPGRADE)
+==================================================
+
+DO NOT rebuild system.
+
+Instead:
+
+Extend existing image upload pipeline:
+
+Add:
+
+- exif extraction
+- xmp extraction
+- iptc extraction
+
+Map only missing fields:
+
+- title
+- description
+- keywords
+- author
+- copyright
+- gps data
+
+Create Node service:
+
+services/imageMetadata.service.js
+
+Add CLI tools:
+
+- syncMetadata.js
+- embedMetadata.js
+
+==================================================
+PHASE 6
+SCHEMA.ORG UPGRADE
+==================================================
+
+Add JSON-LD generation layer:
+
+- Article
+- NewsArticle
+- Report
+- ImageObject
+
+Inject into Next.js frontend dynamically.
+
+Ensure:
+
+✔ every page has schema
+✔ every image has ImageObject schema
+✔ canonical URLs included
+
+==================================================
+PHASE 7
+SEO IMAGE GENERATION ENGINE
+==================================================
+
+Upgrade existing image pipeline:
+
+Auto-generate:
+
+- seoFilename
+- altText
+- caption
+- headline
+- keywords
+
+From:
+
+- title
+- category
+- vehicle/product metadata
+- location metadata
+
+Add Sharp processing:
+
+- WebP conversion
+- AVIF conversion
+- responsive resizing
+- compression optimization
+
+==================================================
+PHASE 8
+SITEMAP + INDEXING SYSTEM
+==================================================
+
+Extend existing system:
+
+Add:
+
+- image-sitemap.xml
+- news-sitemap.xml
+- content-sitemap.xml
+
+Include:
+
+- image URL
+- caption
+- title
+- geo data
+- license
+
+Add IndexNow support:
+
+POST /api/indexnow
+
+Notify:
+
+- Bing
+- Yahoo (via Bing)
+- Yandex
+- Google (indirect via crawl signals)
+
+==================================================
+PHASE 9
+ADMIN PANEL (UPGRADE EXISTING)
+==================================================
+
+Enhance existing admin UI:
+
+Add tabs:
+
+- SEO Editor
+- Image SEO Inspector
+- Cloudinary Manager
+- EXIF Viewer
+- Schema Generator
+- Sitemap Manager
+
+Add features:
+
+- SEO score meter
+- duplicate keyword detection
+- missing alt text detection
+- image optimization warnings
+
+==================================================
+PHASE 10
+MIGRATION STRATEGY (CRITICAL)
+==================================================
+
+Create migration system:
+
+Steps:
+
+1. Backup existing MongoDB collections
+2. Create migration script:
+
+   - map old fields → new fields
+   - preserve data
+   - avoid overwriting
+   - fill missing SEO fields automatically
+
+3. Run in dry-run mode first
+4. Apply migration
+5. Validate with tests
+
+Add scripts:
+
+- migrate-seo-fields.js
+- normalize-images.js
+
+==================================================
+PHASE 11
+TESTING & VALIDATION
+==================================================
+
+Use Jest + Supertest:
+
+Test:
+
+- field mapping correctness
+- SEO generation accuracy
+- Cloudinary sync
+- EXIF/XMP embedding
+- sitemap generation
+- schema validation
+- canonical URL correctness
+
+==================================================
+FINAL OUTPUT REQUIREMENTS
+==================================================
+
+Generate:
+
+- Updated Mongoose schemas (NOT new ones)
+- Migration scripts
+- Cloudinary service refactor
+- EXIF/XMP pipeline services
+- SEO automation utilities
+- Schema.org generators
+- Sitemap generators
+- Admin UI upgrades
+- Validation + tests

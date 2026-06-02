@@ -1,0 +1,14 @@
+<picture>
+  <source srcset="{{ image_webp_url }}" type="image/webp">
+  <source srcset="{{ image_avif_url }}" type="image/avif">
+  <img
+    src="{{ image.cloudinary_secure_url }}"
+    alt="{{ image.alt_text }}"
+    title="{{ image.title }}"
+    width="{{ image.width }}"
+    height="{{ image.height }}"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="{% if image.featured %}high{% else %}auto{% endif %}"
+  >
+</picture>

@@ -1,0 +1,58 @@
+✦ This is a comprehensive overview of the news-portal project, structured to help you plan your upcoming changes to models,
+  controllers, and UI.
+
+  1. Backend (Server-Side) - Core API
+  The root directory houses the Express.js backend. This is where you'll start when adding new database fields or changing business
+  logic.
+
+   * models/: Defines the MongoDB schema using Mongoose.
+       * newsModel.js & articleModel.js: Primary schemas for content. This is where you add new fields (e.g., isBreaking, authorBio).
+       * userModel.js: Handles user data and roles (Admin, Editor, User).
+   * controllers/: Contains the logic for each request.
+       * newsController.js & articleController.js: Where you'll update CRUD logic to handle any new fields you added to the models.
+   * routes/: Maps URLs to controller functions.
+       * newsRoutes.js & articleRoutes.js: Define the endpoints (e.g., POST /api/news for creating news).
+   * middlewares/: Security and utility layers.
+       * authMiddleware.js: Verifies JWT tokens.
+       * rbacMiddleware.js: Handles Role-Based Access Control (e.g., ensuring only Admins can delete articles).
+   * config/: System configuration like dbConnect.js (MongoDB) and cloudinary.js (Image hosting).
+
+  ---
+
+  2. Admin Panel (client/) - Management Interface
+  Built with React (Vite) + Material UI (MUI). This is the private dashboard where editors manage content.
+
+   * src/pages/: Contains the full-page views (e.g., AddNews, EditArticle). You'll update these forms to include inputs for your new
+     model fields.
+   * src/components/: Smaller, reusable UI parts like tables, buttons, and form inputs.
+   * src/api/: Centralized Axios calls. When you update the backend routes, you'll update the corresponding functions here to send
+     the new data.
+   * src/context/: Manages global state, primarily authentication and user permissions.
+
+  ---
+
+  3. Public Portal (news-next/) - End-User Website
+  Built with Next.js (App Router) for SEO and performance. This is the "Public Routes" phase.
+
+   * app/: The main routing structure.
+       * page.js: The homepage layout.
+       * news/ & article/: Dynamic routes (e.g., /news/[slug]) for displaying individual stories.
+       * category/: Displays news filtered by category.
+   * components/: Frontend UI components (News cards, Sliders, Navigation). You'll modify these to display any new fields you added
+     (e.g., showing a "Breaking News" badge).
+   * services/: Next.js-specific API fetching logic. This interacts with your Backend routes.
+
+  ---
+
+  4. Supporting Systems
+   * scripts/: Automation for seeding data (seedNewsAndArticles.js) or managing the database.
+   * utils/: Helper functions for things like slug generation or date formatting.
+   * Voice/Audio: Specialized logic in audioController.js and services/audioService.js for converting text to speech.
+
+  How to Plan Your Changes (Workflow)
+   1. Database: Update the schema in models/.
+   2. Logic: Update the controllers/ to process the new data.
+   3. API: If needed, adjust routes/ (though usually just adding a field doesn't require a route change).
+   4. Admin UI: Update the forms and tables in client/ to allow editing/viewing the new field.
+   5. Public UI: Update the components in news-next/ to display the new field to readers.
+   

@@ -1,0 +1,130 @@
+🚀 3. CODEX CLI COMMANDS
+Single Prompt
+codex exec < prompts/prompt-01.txt
+
+OR:
+
+cat prompts/prompt-01.txt | codex exec
+Run Prompt Inside Current Project
+codex exec --dangerously-bypass-approvals-and-sandbox < prompts/prompt-01.txt
+Run Sequentially
+
+codex exec < prompt-01.txt
+
+codex exec < prompt-02.txt
+
+codex exec < prompt-03.txt
+
+🚀 4. GEMINI CLI COMMANDS
+
+If using Gemini CLI:
+
+Single Prompt
+gemini < prompt-01.txt
+
+OR:
+
+cat prompts/prompt-01.txt | gemini
+Sequential Execution
+
+
+gemini < prompt-01.txt
+
+gemini < prompt-02.txt
+
+gemini < prompt-03.txt
+
+
+🚀 5. AUTO RUN ALL PROMPTS (RECOMMENDED)
+
+Create:
+
+📁 run-prompts.sh
+#!/bin/bash
+
+echo "🚀 Running Prompt 01..."
+codex exec < prompts/prompt-01.txt
+
+echo "🚀 Running Prompt 02..."
+codex exec < prompts/prompt-02.txt
+
+echo "🚀 Running Prompt 03..."
+codex exec < prompts/prompt-03.txt
+
+echo "✅ ALL PROMPTS COMPLETED"
+
+Make executable:
+
+chmod +x run-prompts.sh
+
+Run:
+
+./run-prompts.sh
+🚀 6. GEMINI AUTO SCRIPT
+📁 run-gemini.sh
+#!/bin/bash
+
+echo "🚀 Running Gemini Prompt 01..."
+gemini < prompts/prompt-01.txt
+
+echo "🚀 Running Gemini Prompt 02..."
+gemini < prompts/prompt-02.txt
+
+echo "🚀 Running Gemini Prompt 03..."
+gemini < prompts/prompt-03.txt
+
+echo "✅ ALL PROMPTS COMPLETED"
+
+Run:
+
+chmod +x run-gemini.sh
+
+./run-gemini.sh
+🚀 7. SAVE OUTPUT TO FILES (IMPORTANT)
+Codex
+codex exec < prompts/prompt-01.txt > output-01.txt
+Gemini
+gemini < prompts/prompt-01.txt > output-01.txt
+🚀 8. VERY IMPORTANT FOR HUGE PROMPTS
+
+Large prompts may exceed terminal limits.
+
+Best practice:
+
+✔ Use .txt files
+✔ Use piping (< file.txt)
+✔ Break prompts into phases
+✔ Run phase-by-phase
+
+🚀 9. BEST PRACTICE STRUCTURE
+prompt-01.txt
+→ Schema architecture
+
+prompt-02.txt
+→ Cloudinary + EXIF pipeline
+
+prompt-03.txt
+→ SEO automation + sitemap + schema.org
+
+This is MUCH better than one giant prompt.
+
+🚀 10. RECOMMENDED CODEX WORKFLOW
+
+Best real-world workflow:
+
+1. Prompt 01
+→ Models + architecture
+
+2. Review generated code
+
+3. Prompt 02
+→ Metadata + Cloudinary
+
+4. Test
+
+5. Prompt 03
+→ SEO + sitemap + schema
+
+6. Final refactor prompt
+
+This produces MUCH better results than one enormous prompt.
